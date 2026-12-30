@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-mcp/
+src-tauri/target/
+
+# OS & editor files
+.DS_Store
+
+# Local SQLite databases
+*.db
+*.db-wal
+*.db-shm
+
+# Scratch / internal design docs
+design/
+meld-architecture-deep-dive.html
+
+# Logs & environment secrets
+*.log
+.env*

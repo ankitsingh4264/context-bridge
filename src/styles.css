@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+@property --p {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    color: #F2F4F8;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.display-num {
+  font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.mono {
+  font-family: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Smoked-glass floating panel */
+.meld-panel {
+  background: rgba(11, 13, 18, 0.94);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(242, 244, 248, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.11),
+    0 28px 70px rgba(0, 0, 0, 0.82);
+  animation: meldPanelBond 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes meldPanelBond {
+  0% {
+    opacity: 0;
+    transform: scale(0.94) translateY(10px);
+    border-radius: 30px;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    border-radius: 24px;
+  }
+}
+
+/* Floating mascot button micro-interaction */
+.meld-fab {
+  position: relative;
+  padding: 0;
+  border: none;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.meld-fab:hover {
+  transform: scale(1.07);
+}
+
+.meld-fab:active {
+  transform: scale(0.9, 1.08);
+}
+
+/* Avatar chunk card micro-interaction */
+.avatar-card {
+  transition:
+    transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.avatar-card:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.avatar-card:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+/* Clean density range slider */
+.range-clean {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  outline: none;
+  cursor: pointer;
+}
+
+.range-clean::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #E8ECF4;
+  border: 2px solid #0A0B10;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+  transition: transform 0.15s ease;
+}
+
+.range-clean::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+.range-clean::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #E8ECF4;
+  border: 2px solid #0A0B10;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+/* Subtle vertical scrollbar for raw packet preview & overflow areas */
+.meld-scroll {
+  overflow-x: hidden;
+}
+
+.meld-scroll::-webkit-scrollbar {
+  width: 4px;
+  height: 0;
+}
+
+.meld-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.meld-scroll::-webkit-scrollbar-thumb {
+  background: rgba(242, 244, 248, 0.16);
+  border-radius: 999px;
+}
+
+.meld-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(242, 244, 248, 0.28);
+}
+
+/* ========================================================================= */
+/* Type 1 Floating Stage Ring Blaze mascot animations                        */
+/* ========================================================================= */
+.blaze-static-pos {
+  transform: translateY(-5px);
+}
+
+.blaze-float {
+  animation: blazeFloat 3.1s ease-in-out infinite;
+}
+
+.blaze-rumble {
+  animation: blazeFloatAngry 2.6s ease-in-out infinite;
+}
+
+.blaze-ring-pulse {
+  transform-origin: center;
+  animation: blazeRingPulse 2.6s ease-in-out infinite;
+}
+
+@keyframes blazeFloat {
+  0%, 100% {
+    transform: translateY(-5px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes blazeFloatAngry {
+  0%, 100% {
+    transform: translateY(-5px) scale(1);
+  }
+  50% {
+    transform: translateY(-10px) scale(1.02);
+  }
+}
+
+@keyframes blazeRingPulse {
+  0%, 100% {
+    opacity: 0.86;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blaze-float,
+  .blaze-rumble,
+  .blaze-ring-pulse,
+  .meld-panel {
+    animation: none !important;
+  }
+}
